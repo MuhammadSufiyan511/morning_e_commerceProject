@@ -2,7 +2,7 @@ import express from "express";
 const router = express.Router();
 
 import Stripe from "stripe";
-const stripe = new Stripe("sk_test_51S6VEdRVxhubmCW3uOxpI9PJAjNUB36X49C0XG8ijUa5kbH2L9GLFVyZF9CUY8TrZhYW323lHZDs4LXonq9XmVLr00w4zcpvzw"); // server secret key
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY); // server secret key
 
 router.post("/create-session", async (req, res) => {
   try {
